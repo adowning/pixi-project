@@ -1,7 +1,16 @@
-import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
+import vue from "@vitejs/plugin-vue";
+import tailwindcss from "@tailwindcss/vite";
+import { compilerOptions } from "vue3-pixi";
 
-// https://vite.dev/config/
 export default defineConfig({
-  plugins: [react()],
+  plugins: [
+    vue({
+      template: {
+        // support for custom elements and remove the unknown element warnings
+        compilerOptions: compilerOptions,
+      },
+    }),
+    tailwindcss(),
+  ],
 });
